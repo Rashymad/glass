@@ -1,0 +1,141 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "content/home.md"
+        label: "Page d'accueil"
+        name: "home"
+        fields:
+          - {label: "Titre SEO", name: "seo_title", widget: "string"}
+          - {label: "Description SEO", name: "seo_description", widget: "text"}
+          - {label: "Mots-clés", name: "keywords", widget: "string"}
+          - label: "Section Héro"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Titre principal", name: "title", widget: "string"}
+              - {label: "Sous-titre", name: "subtitle", widget: "text"}
+              - {label: "Texte du bouton CTA", name: "cta_text", widget: "string"}
+              - {label: "Image de fond", name: "background_image", widget: "image"}
+          - label: "Section À Propos"
+            name: "about"
+            widget: "object"
+            fields:
+              - {label: "Titre", name: "title", widget: "string"}
+              - {label: "Sous-titre", name: "subtitle", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Années d'expérience", name: "experience_years", widget: "number"}
+              - {label: "Projets réalisés", name: "projects_completed", widget: "number"}
+              - {label: "Clients satisfaits", name: "satisfied_clients", widget: "number"}
+              - {label: "Image", name: "image", widget: "image"}
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - {label: "Téléphone", name: "phone", widget: "string"}
+              - {label: "Email", name: "email", widget: "string"}
+              - {label: "Adresse", name: "address", widget: "string"}
+              - {label: "Horaires", name: "hours", widget: "string"}
+
+  - name: "services"
+    label: "Services"
+    folder: "content/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Description courte", name: "description", widget: "text"}
+      - {label: "Description complète", name: "body", widget: "markdown"}
+      - {label: "Image", name: "image", widget: "image"}
+      - {label: "Icône (nom)", name: "icon", widget: "string"}
+      - {label: "Ordre d'affichage", name: "order", widget: "number"}
+      - {label: "Actif", name: "active", widget: "boolean", default: true}
+      - label: "SEO"
+        name: "seo"
+        widget: "object"
+        fields:
+          - {label: "Titre SEO", name: "title", widget: "string"}
+          - {label: "Description SEO", name: "description", widget: "text"}
+
+  - name: "gallery"
+    label: "Galerie"
+    folder: "content/gallery"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Image", name: "image", widget: "image"}
+      - {label: "Catégorie", name: "category", widget: "select", options: ["Portes", "Fenêtres", "Façades", "Sur mesure", "Résidentiel", "Commercial"]}
+      - {label: "Date du projet", name: "project_date", widget: "date"}
+      - {label: "Client", name: "client", widget: "string", required: false}
+      - {label: "Lieu", name: "location", widget: "string", required: false}
+      - {label: "Ordre d'affichage", name: "order", widget: "number"}
+      - {label: "Actif", name: "active", widget: "boolean", default: true}
+
+  - name: "blog"
+    label: "Blog"
+    folder: "content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Titre", name: "title", widget: "string"}
+      - {label: "Date de publication", name: "date", widget: "datetime"}
+      - {label: "Auteur", name: "author", widget: "string"}
+      - {label: "Description courte", name: "excerpt", widget: "text"}
+      - {label: "Image de couverture", name: "featured_image", widget: "image"}
+      - {label: "Catégorie", name: "category", widget: "select", options: ["Actualités", "Conseils", "Projets", "Tendances"]}
+      - {label: "Tags", name: "tags", widget: "list"}
+      - {label: "Contenu", name: "body", widget: "markdown"}
+      - {label: "Publié", name: "published", widget: "boolean", default: false}
+      - label: "SEO"
+        name: "seo"
+        widget: "object"
+        fields:
+          - {label: "Titre SEO", name: "title", widget: "string"}
+          - {label: "Description SEO", name: "description", widget: "text"}
+          - {label: "Mots-clés", name: "keywords", widget: "string"}
+
+  - name: "settings"
+    label: "Paramètres"
+    files:
+      - file: "content/settings/general.md"
+        label: "Paramètres généraux"
+        name: "general"
+        fields:
+          - {label: "Nom du site", name: "site_name", widget: "string"}
+          - {label: "Description du site", name: "site_description", widget: "text"}
+          - {label: "URL du site", name: "site_url", widget: "string"}
+          - {label: "Logo", name: "logo", widget: "image"}
+          - {label: "Favicon", name: "favicon", widget: "image"}
+          - label: "Réseaux sociaux"
+            name: "social_media"
+            widget: "object"
+            fields:
+              - {label: "Facebook", name: "facebook", widget: "string", required: false}
+              - {label: "Instagram", name: "instagram", widget: "string", required: false}
+              - {label: "LinkedIn", name: "linkedin", widget: "string", required: false}
+              - {label: "Twitter", name: "twitter", widget: "string", required: false}
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - {label: "Téléphone principal", name: "phone", widget: "string"}
+              - {label: "Email principal", name: "email", widget: "string"}
+              - {label: "Adresse", name: "address", widget: "text"}
+              - {label: "Horaires d'ouverture", name: "hours", widget: "string"}
+          - label: "SEO Global"
+            name: "global_seo"
+            widget: "object"
+            fields:
+              - {label: "Titre par défaut", name: "default_title", widget: "string"}
+              - {label: "Description par défaut", name: "default_description", widget: "text"}
+              - {label: "Mots-clés globaux", name: "global_keywords", widget: "string"}
+              - {label: "Image Open Graph par défaut", name: "og_image", widget: "image"}

@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://supervitrier.com/sitemap.xml
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /.netlify/
+Disallow: /content/
+
+# Allow important assets
+Allow: /images/
+Allow: /js/
+Allow: /css/
